@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 0, 0, 0.2);
+            font-size: 20px;
+            animation: float 5s infinite linear;
+        }
+        
+        .question-screen, .response-screen {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .response-screen {
+            display: none;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 40px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 160px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            color: white;
+            transform: scale(1);
+        }
+        
+        .btn-no {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .response-content h1 {
+            font-size: 3.2rem;
+            color: #ff4d6d;
+            margin-bottom: 50px;
+        }
+        
+        .couple-img {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 50px;
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 5.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes celebration {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2) rotate(10deg); }
+            50% { transform: scale(1.1) rotate(-10deg); }
+            75% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                padding: 16px 40px;
+            }
+            
+            .couple-img {
+                width: 180px;
+                height: 180px;
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="hearts-container" id="hearts-container"></div>
+            
+            <!-- Pantalla de pregunta -->
+            <div class="question-screen" id="question-screen">
+                <h1>¿Quieres ser mi San Valentín?</h1>
+                
+                <div class="snnopy">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYBRD2qI3SQ3ICMl6v84B5H_76Eploqnf4rw&s" width="300" height="200" alt="">
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-yes" id="btn-yes" style="font-size: 1.3rem;">¡Sí!</button>
+                    <button class="btn btn-no" id="btn-no">No</button>
+                </div>
+            </div>
+            
+            <!-- Pantalla de respuesta (se muestra después de aceptar) -->
+            <div class="response-screen" id="response-screen">
+                <div class="response-content">
+                    <h1>¡Sabía que dirías que sí! 💖</h1>
+                    
+                    <div class="snnopy">
+                        <img src="https://i.pinimg.com/736x/25/4d/6d/254d6d3a06428cc4a15e417b5d3b1fcc.jpg" width="300" height="200" alt="&hearts;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let yesSize = 1.3; // Tamaño inicial del botón Sí (en rem)
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const questionScreen = document.getElementById('question-screen');
+        const responseScreen = document.getElementById('response-screen');
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Posición aleatoria
+                const leftPos = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 4;
+                
+                heart.style.left = `${leftPos}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Inicializar corazones
+        createHearts();
+        
+        // Evento para el botón NO
+        btnNo.addEventListener('click', function() {
+            // Aumentar tamaño del botón SÍ
+            yesSize += 0.3;
+            btnYes.style.fontSize = `${yesSize}rem`;
+            
+            // Aumentar también el tamaño del botón
+            const currentScale = parseFloat(btnYes.style.transform.replace('scale(', '').replace(')', '')) || 1;
+            btnYes.style.transform = `scale(${currentScale * 1.2})`;
+            
+            // Mover el botón NO a una posición aleatoria
+            const maxX = window.innerWidth - btnNo.offsetWidth - 40;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 40;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+            
+            // Cambiar texto del botón NO aleatoriamente
+            const noMessages = [
+                "¿Segura?",
+                "Piénsalo",
+                "¡Mira el SÍ!",
+                "Por favor",
+                "¡Di que sí!",
+                "Reconsidera",
+                "¡El SÍ es más grande!",
+                "No acepto un no",
+                "¡SÍ! ❤️"
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * noMessages.length);
+            btnNo.textContent = noMessages[randomIndex];
+            
+            // Hacer que el botón SÍ parpadee
+            btnYes.style.animation = 'pulse 0.5s ease';
+            setTimeout(() => {
+                btnYes.style.animation = '';
+            }, 500);
+            
+            // Si ha intentado muchas veces, hacer que el botón NO desaparezca
+            if (Math.random() > 0.7) {
+                btnNo.style.display = 'none';
+                setTimeout(() => {
+                    btnNo.style.display = 'block';
+                }, 800);
+            }
+        });
+        
+        // Evento para el botón SÍ
+        btnYes.addEventListener('click', function() {
+            // Efecto de celebración
+            btnYes.style.animation = 'celebration 1s ease';
+            
+            // Mostrar corazones adicionales
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.animationDuration = `${1 + Math.random() * 2}s`;
+                    heart.style.fontSize = `${15 + Math.random() * 25}px`;
+                    heart.style.color = '#ff4d6d';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Eliminar el corazón después de la animación
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+            
+            // Cambiar de pantalla después de un breve retraso
+            setTimeout(() => {
+                questionScreen.style.display = 'none';
+                responseScreen.style.display = 'block';
+                
+                // Efecto de entrada para la nueva pantalla
+                responseScreen.style.opacity = '0';
+                responseScreen.style.transform = 'translateY(20px)';
+                
+                let opacity = 0;
+                let translateY = 20;
+                const fadeIn = setInterval(() => {
+                    opacity += 0.05;
+                    translateY -= 1;
+                    responseScreen.style.opacity = opacity;
+                    responseScreen.style.transform = `translateY(${translateY}px)`;
+                    
+                    if (opacity >= 1) {
+                        clearInterval(fadeIn);
+                        responseScreen.style.opacity = '1';
+                        responseScreen.style.transform = 'translateY(0)';
+                    }
+                }, 20);
+            }, 1000);
+        });
+        
+        // Efecto adicional para móviles
+        btnYes.addEventListener('touchstart', function(e) {
+            const touch = e.touches[0];
+            const offsetX = touch.clientX - btnYes.getBoundingClientRect().left;
+            const offsetY = touch.clientY - btnYes.getBoundingClientRect().top;
+            
+            function moveButton(e) {
+                const touch = e.touches[0];
+                btnYes.style.position = 'fixed';
+                btnYes.style.left = `${touch.clientX - offsetX}px`;
+                btnYes.style.top = `${touch.clientY - offsetY}px`;
+            }
+            
+            document.addEventListener('touchmove', moveButton);
+            
+            btnYes.addEventListener('touchend', function() {
+                document.removeEventListener('touchmove', moveButton);
+                
+                // Volver a la posición original después de un momento
+                setTimeout(() => {
+                    btnYes.style.position = 'static';
+                    btnYes.style.left = '';
+                    btnYes.style.top = '';
+                }, 1000);
+            }, {once: true});
+        });
+    </script>
+</body>
+</html> 
